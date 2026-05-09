@@ -1,0 +1,25 @@
+.error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--danger-dim);
+  border: 1px solid rgba(224, 90, 90, 0.3);
+  border-radius: var(--radius);
+  color: var(--danger);
+  font-size: 14px;
+  margin-bottom: 20px;
+  animation: slideIn 0.25s ease;
+  line-height: 1.5;
+}
+
+.error-icon {
+  flex-shrink: 0;
+  font-size: 15px;
+  margin-top: 1px;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

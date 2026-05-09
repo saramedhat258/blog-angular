@@ -1,0 +1,63 @@
+<div class="container">
+  <div class="editor-wrap">
+    <div class="page-header">
+      <h1>{{ isEditMode ? 'Edit story' : 'New story' }}</h1>
+      <a routerLink="/articles" class="back-link">← All articles</a>
+    </div>
+
+    <app-loading *ngIf="loadingArticle" message="Loading article..."></app-loading>
+
+    <app-error-message [message]="errorMessage"></app-error-message>
+
+    <div class="warning-banner" *ngIf="notOwner">
+      ⚠ You can only edit your own articles.
+      <a routerLink="/articles">Go back</a>
+    </div>
+
+    <div class="card editor-card" *ngIf="!loadingArticle && !notOwner">
+      <form [formGroup]="editorForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Title</label>
+          <input
+            type="text"
+            class="form-control title-input"
+            [class.is-invalid]="isInvalid('title')"
+            formControlName="title"
+            placeholder="An interesting title..."
+          />
+          <div class="error-text" *ngIf="isInvalid('title')">
+            <span *ngIf="editorForm.get('title')?.errors?.['required']">Title is required</span>
+            <span *ngIf="editorForm.get('title')?.errors?.['minlength']">Must be at least 5 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Content</label>
+          <textarea
+            class="form-control"
+            [class.is-invalid]="isInvalid('content')"
+            formControlName="content"
+            placeholder="Write your story here..."
+            rows="14"
+          ></textarea>
+          <div class="error-text" *ngIf="isInvalid('content')">
+            <span *ngIf="editorForm.get('content')?.errors?.['required']">Content is required</span>
+            <span *ngIf="editorForm.get('content')?.errors?.['minlength']">Must be at least 20 characters</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            <span class="spinner-dot" *ngIf="loading"></span>
+            {{ loading ? 'Saving...' : (isEditMode ? 'Update story' : 'Publish story') }}
+          </button>
+          <a routerLink="/articles" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="success-banner" *ngIf="successMessage">
+      ✓ {{ successMessage }}
+    </div>
+  </div>
+</div>

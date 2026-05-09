@@ -1,0 +1,26 @@
+<article class="article-card" [style.animation-delay]="(index * 60) + 'ms'">
+  <div class="card-inner">
+    <div class="article-meta">
+      <div class="author-badge">
+        <span class="author-avatar">{{ article.authorName.charAt(0).toUpperCase() }}</span>
+        <span class="author-name">{{ article.authorName }}</span>
+      </div>
+      <span class="separator">·</span>
+      <time class="date">{{ article.createdAt | date:'MMM d, yyyy' }}</time>
+      <span class="owner-tag" *ngIf="isOwner">Your story</span>
+    </div>
+
+    <h2 class="article-title">{{ article.title }}</h2>
+    <p class="article-preview">{{ article.content | slice:0:220 }}{{ article.content.length > 220 ? '…' : '' }}</p>
+
+    <div class="card-footer">
+      <span class="read-time">{{ readTime }} min read</span>
+      <div class="actions" *ngIf="isOwner">
+        <button class="btn btn-ghost btn-sm" (click)="onEdit()">Edit</button>
+        <button class="btn btn-danger btn-sm" (click)="onDelete()" [disabled]="deleting">
+          {{ deleting ? 'Deleting…' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</article>

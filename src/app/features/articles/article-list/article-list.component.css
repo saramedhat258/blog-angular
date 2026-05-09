@@ -1,0 +1,11 @@
+.articles-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-bottom: 60px;
+}
+
+.mono {
+  font-family: 'DM Mono', monospace;
+  color: var(--accent);
+}
